@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى جودي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --card-bg: #FFFFFF;
+            --primary-gold: #B8924A;
+            --text-dark: #2C3539;
+            --text-muted: #5C666B;
+            --border-soft: #EAE3D5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(184, 146, 74, 0.08);
+            border: 1px solid var(--border-soft);
+            padding: 26px 22px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ornament {
+            color: var(--primary-gold);
+            font-size: 22px;
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+        }
+
+        .dua-title {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .intro-photo {
+            width: 100%;
+            height: 240px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            background-color: #F5F2EB;
+            margin-bottom: 16px;
+        }
+
+        .intro-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #F0ECE3;
+            border-radius: 4px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gold);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .counter {
+            font-size: 13px;
+            color: var(--primary-gold);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .photo-frame {
+            width: 100%;
+            min-height: 240px;
+            max-height: 360px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            background-color: #FAF8F5;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 12px;
+            transition: opacity 0.6s ease;
+        }
+
+        .caption {
+            font-family: 'Amiri', serif;
+            font-size: 20px;
+            line-height: 1.75;
+            color: var(--text-dark);
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            background-color: var(--primary-gold);
+            color: #FFFFFF;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(184, 146, 74, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            box-shadow: none;
+            padding: 11px 22px;
+            flex: 1;
+        }
+
+        .btn-next {
+            flex: 1;
+            padding: 11px 22px;
+        }
+
+        .final-box {
+            background: #FAF8F5;
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 20px 16px;
+            margin-bottom: 22px;
+        }
+
+        .final-dua {
+            font-family: 'Amiri', serif;
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .support-note {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--primary-gold);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="touchArea">
+
+    <div class="screen active" id="introScreen">
+        <div class="ornament">✦ ✦ ✦</div>
+        <h1 class="dua-title">اللهم ارحمه واغفر له واجعل قبره روضة من رياض الجنة</h1>
+        <div class="intro-photo">
+            <img src="1.jpg" alt="صورة الوالد">
+        </div>
+        <p class="intro-text">
+            يا جودي.. أنا هنا معاكي. في اليوم ده حبيت أكلمك من قلبي، وأقولك إن ذكرياتنا وحبنا لسه عايشين جواكي في كل خطوة بتاخديها.
+        </p>
+        <button class="btn" onclick="startGallery()">افتحي الذكريات</button>
+    </div>
+
+    <div class="screen" id="galleryScreen">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="counter" id="slideCounter">1 / 8</div>
+        <div class="photo-frame">
+            <img id="slideImage" src="" alt="ذكرى">
+        </div>
+        <p class="caption" id="slideCaption"></p>
+        <div class="nav-buttons">
+            <button class="btn btn-outline" id="prevBtn" onclick="prevSlide()">السابق</button>
+            <button class="btn btn-next" id="nextBtn" onclick="nextSlide()">التالي</button>
+        </div>
+    </div>
+
+    <div class="screen" id="outroScreen">
+        <div class="ornament">✦</div>
+        <h2 class="dua-title">دايماً فخور بيكي</h2>
+        <div class="final-box">
+            <p class="final-dua">
+                "يا جودي، خدي بالك من نفسك دايماً، وكملي حياتك بنور ورضا، أنا شايفك وفخور بيكي في كل وقت."
+            </p>
+            <p class="support-note">
+                ربنا يحفظك ويسعد قلبك دايماً.
+            </p>
+        </div>
+        <button class="btn btn-outline" style="width: 100%;" onclick="restartGallery()">إعادة مشاهدة الصور</button>
+    </div>
+
+</div>
+
+<script>
+    const slides = [
+        {
+            image: "2.jpg",
+            caption: "يا جودي.. أنا شايفك وحاسس بيكي في كل لحظة، ومش بعيد عنك زي ما بيتهيألك."
+        },
+        {
+            image: "3.jpg",
+            caption: "فاكرة الضحكة دي؟ أنا عايزك ترجعي تضحكي من قلبك، لأن ضحكتك دي كانت بتنور أيامي."
+        },
+        {
+            image: "4.jpg",
+            caption: "أنا شايف تعبك ومجهودك في كل حاجة بتعمليها، وبجد فخور بيكي وفخور إنك بنتي."
+        },
+        {
+            image: "5.jpg",
+            caption: "متخافيش من الجاي يا حبيبتي، أنا مطمن عليكي وعارف إنك قدها وقوية أكتر مما بتتخيلي."
+        },
+        {
+            image: "6.jpg",
+            caption: "كل خطوة بتاخديها لقدام بتفرحني، كملي وماتوقفيش، أنا دايماً مشجعك الأول في ضهرك."
+        },
+        {
+            image: "7.jpg",
+            caption: "قلبك الطيب وحنيتك دول أجمل حاجة فيكي، خليهم زي ما هما وماتسمحيش لحاجة تكسرهم."
+        },
+        {
+            image: "8.jpg",
+            caption: "بصي للبيت واللمة دي.. إحنا عيلة واحدة، وخليكي دايماً سند وحنية للي حواليكي زي ما كنت بحب أشوفك."
+        },
+        {
+            image: "9.jpg",
+            caption: "يا جودي، ارفعي راسك وكملي طريقك بثقة، أنا فخور بيكي في كل وقت وهفضل دايماً فخور بيكي."
+        }
+    ];
+
+    let currentIndex = 0;
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(screenId);
+        target.classList.remove('active');
+        void target.offsetWidth;
+        target.classList.add('active');
+    }
+
+    function startGallery() {
+        currentIndex = 0;
+        updateSlide();
+        showScreen('galleryScreen');
+    }
+
+    function updateSlide() {
+        const slide = slides[currentIndex];
+        const imgEl = document.getElementById('slideImage');
+        const capEl = document.getElementById('slideCaption');
+
+        imgEl.style.opacity = 0;
+        setTimeout(() => {
+            imgEl.src = slide.image;
+            capEl.textContent = slide.caption;
+            imgEl.style.opacity = 1;
+        }, 200);
+
+        document.getElementById('slideCounter').textContent = `${currentIndex + 1} / ${slides.length}`;
+        document.getElementById('progressFill').style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+
+        document.getElementById('prevBtn').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
+        document.getElementById('nextBtn').textContent = currentIndex === slides.length - 1 ? 'الختام' : 'التالي';
+    }
+
+    function nextSlide() {
+        if (currentIndex < slides.length - 1) {
+            currentIndex++;
+            updateSlide();
+        } else {
+            showScreen('outroScreen');
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateSlide();
+        }
+    }
+
+    function restartGallery() {
+        startGallery();
+    }
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const touchArea = document.getElementById('touchArea');
+
+    touchArea.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    touchArea.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+        if (!document.getElementById('galleryScreen').classList.contains('active')) return;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+            if (diff < 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
